@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SecureTest // Register</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #07090d;
+    --panel: #0d1118;
+    --panel2: #111720;
+    --line: #202936;
+    --text: #e8edf5;
+    --muted: #737f91;
+    --cyan: #55e6ff;
+    --green: #55f2a3;
+    --red: #ff657a;
+    --yellow: #ffd166;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 15px;
+    overflow-x: hidden;
+}
+
+/* GRID */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(85,230,255,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(85,230,255,.06) 1px, transparent 1px);
+    background-size: 45px 45px;
+}
+
+/* GLOW */
+
+.glow {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border: 1px solid rgba(85,230,255,.1);
+    border-radius: 50%;
+    box-shadow:
+        0 0 100px rgba(85,230,255,.06),
+        inset 0 0 100px rgba(85,230,255,.04);
+    pointer-events: none;
+}
+
+.glow.one {
+    top: -200px;
+    right: -100px;
+}
+
+.glow.two {
+    bottom: -220px;
+    left: -120px;
+}
+
+/* CONTAINER */
+
+.container {
+    width: min(1000px, 100%);
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    background: rgba(13,17,24,.96);
+    border: 1px solid var(--line);
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 30px 100px rgba(0,0,0,.5);
+}
+
+/* LEFT */
+
+.info {
+    padding: 50px 42px;
+    border-right: 1px solid var(--line);
+    position: relative;
+}
+
+.logo {
+    font-size: 19px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--cyan);
+}
+
+.info-content {
+    margin-top: 95px;
+}
+
+.label {
+    color: var(--cyan);
+    font-family: monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.info h1 {
+    font-size: clamp(32px, 5vw, 50px);
+    line-height: 1;
+    margin-bottom: 20px;
+}
+
+.info h1 span {
+    color: var(--cyan);
+}
+
+.info p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    max-width: 330px;
+}
+
+/* FEATURE */
+
+.features {
+    margin-top: 40px;
+}
+
+.feature {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.feature-icon {
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--line);
+    display: grid;
+    place-items: center;
+    color: var(--cyan);
+    font-size: 12px;
+}
+
+.feature-text strong {
+    display: block;
+    font-size: 11px;
+    margin-bottom: 4px;
+}
+
+.feature-text small {
+    color: var(--muted);
+    font-size: 9px;
+}
+
+/* REGISTER PANEL */
+
+.register {
+    padding: 45px 45px;
+}
+
+.register-label {
+    color: var(--muted);
+    font-family: monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.register h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 30px;
+}
+
+/* FORM GRID */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-group {
+    margin-bottom: 3px;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    display: block;
+    color: #a8b2c1;
+    font-size: 10px;
+    letter-spacing: .7px;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid var(--line);
+    background: var(--panel2);
+    color: white;
+    outline: none;
+    border-radius: 5px;
+    font-size: 12px;
+    transition: .2s;
+}
+
+input:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 2px rgba(85,230,255,.05);
+}
+
+input::placeholder {
+    color: #4e5868;
+}
+
+/* PASSWORD */
+
+.password-wrap {
+    position: relative;
+}
+
+.password-wrap input {
+    padding-right: 65px;
+}
+
+.show-btn {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 9px;
+    cursor: pointer;
+}
+
+/* STRENGTH */
+
+.strength {
+    margin-top: 9px;
+}
+
+.strength-bars {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+}
+
+.bar {
+    height: 3px;
+    background: #242b35;
+    border-radius: 10px;
+    transition: .2s;
+}
+
+.strength-text {
+    color: var(--muted);
+    font-size: 9px;
+    margin-top: 5px;
+}
+
+/* CHECKBOX */
+
+.agreement {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 22px 0;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.agreement input {
+    width: auto;
+    margin-top: 2px;
+    accent-color: var(--cyan);
+}
+
+.agreement a {
+    color: var(--cyan);
+    text-decoration: none;
+}
+
+/* BUTTON */
+
+.create-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--cyan);
+    border: 1px solid var(--cyan);
+    color: #061016;
+    font-weight: bold;
+    letter-spacing: 1px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.create-btn:hover {
+    box-shadow: 0 0 25px rgba(85,230,255,.2);
+    transform: translateY(-1px);
+}
+
+/* LOGIN */
+
+.login-link {
+    text-align: center;
+    margin-top: 22px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.login-link a {
+    color: var(--cyan);
+    text-decoration: none;
+}
+
+/* STATUS */
+
+.status {
+    margin-top: 20px;
+    padding: 10px;
+    border: 1px solid var(--line);
+    color: var(--green);
+    font-family: monospace;
+    font-size: 9px;
+    text-align: center;
+}
+
+/* MOBILE */
+
+@media (max-width: 750px) {
+
+    body {
+        align-items: flex-start;
+    }
+
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .info {
+        display: none;
+    }
+
+    .register {
+        padding: 35px 25px;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full {
+        grid-column: auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow one"></div>
+<div class="glow two"></div>
+
+<div class="container">
+
+    <!-- LEFT INFORMATION -->
+
+    <section class="info">
+
+        <div class="logo">
+            SECURE<span>TEST</span>
+        </div>
+
+        <div class="info-content">
+
+            <div class="label">
+                // CREATE CLIENT IDENTITY
+            </div>
+
+            <h1>
+                JOIN THE<br>
+                <span>SECURE</span> SIDE.
+            </h1>
+
+            <p>
+                Create your SecureTest client account
+                to manage authorized security assessment
+                projects from one workspace.
+            </p>
+
+            <div class="features">
+
+                <div class="feature">
+
+                    <div class="feature-icon">
+                        ◈
+                    </div>
+
+                    <div class="feature-text">
+                        <strong>PROJECT MANAGEMENT</strong>
+                        <small>Track your assessment projects.</small>
+                    </div>
+
+                </div>
+
+                <div class="feature">
+
+                    <div class="feature-icon">
+                        ▣
+                    </div>
+
+                    <div class="feature-text">
+                        <strong>REPORT CENTER</strong>
+                        <small>Access completed assessment reports.</small>
+                    </div>
+
+                </div>
+
+                <div class="feature">
+
+                    <div class="feature-icon">
+                        ◉
+                    </div>
+
+                    <div class="feature-text">
+                        <strong>SECURE WORKSPACE</strong>
+                        <small>Centralized client communication.</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- REGISTER -->
+
+    <section class="register">
+
+        <div class="register-label">
+            CLIENT REGISTRATION
+        </div>
+
+        <h2>Create your account.</h2>
+
+        <p class="subtitle">
+            Enter your information to get started.
+        </p>
+
+
+        <form id="registerForm">
+
+            <div class="form-grid">
+
+                <!-- NAME -->
+
+                <div class="form-group">
+
+                    <label for="name">
+                        FULL NAME
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Your full name"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- COMPANY -->
+
+                <div class="form-group">
+
+                    <label for="company">
+                        ORGANIZATION
+                    </label>
+
+                    <input
+                        type="text"
+                        id="company"
+                        placeholder="Company / Organization"
+                    >
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="form-group full">
+
+                    <label for="email">
+                        EMAIL ADDRESS
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="client@example.com"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="password">
+                        PASSWORD
+                    </label>
+
+                    <div class="password-wrap">
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Create password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="show-btn"
+                            onclick="togglePassword('password', this)"
+                        >
+                            SHOW
+                        </button>
+
+                    </div>
+
+                    <div class="strength">
+
+                        <div class="strength-bars">
+
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+
+                        </div>
+
+                        <div
+                            class="strength-text"
+                            id="strengthText"
+                        >
+                            Password strength: —
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CONFIRM -->
+
+                <div class="form-group">
+
+                    <label for="confirmPassword">
+                        CONFIRM PASSWORD
+                    </label>
+
+                    <div class="password-wrap">
+
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            placeholder="Repeat password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="show-btn"
+                            onclick="togglePassword('confirmPassword', this)"
+                        >
+                            SHOW
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- AGREEMENT -->
+
+            <label class="agreement">
+
+                <input
+                    type="checkbox"
+                    id="agreement"
+                    required
+                >
+
+                <span>
+                    I confirm that the information provided is accurate
+                    and I understand that SecureTest is intended for
+                    <a href="#">authorized security assessments</a>.
+                </span>
+
+            </label>
+
+
+            <button
+                type="submit"
+                class="create-btn"
+            >
+                CREATE CLIENT ACCOUNT →
+            </button>
+
+        </form>
+
+
+        <div class="login-link">
+
+            Already have an account?
+
+            <a href="login.html">
+                Sign in
+            </a>
+
+        </div>
+
+
+        <div class="status">
+            ● REGISTRATION SYSTEM ONLINE
+        </div>
+
+    </section>
+
+</div>
+
+
+<script>
+
+/* SHOW / HIDE PASSWORD */
+
+function togglePassword(id, button) {
+
+    const input =
+        document.getElementById(id);
+
+    if (input.type === "password") {
+
+        input.type = "text";
+        button.textContent = "HIDE";
+
+    } else {
+
+        input.type = "password";
+        button.textContent = "SHOW";
+
+    }
+
+}
+
+
+/* PASSWORD STRENGTH */
+
+const password =
+    document.getElementById("password");
+
+const bars =
+    document.querySelectorAll(".bar");
+
+const strengthText =
+    document.getElementById("strengthText");
+
+
+password.addEventListener("input", function() {
+
+    const value = password.value;
+
+    let score = 0;
+
+    if (value.length >= 8) score++;
+    if (/[A-Z]/.test(value)) score++;
+    if (/[0-9]/.test(value)) score++;
+    if (/[^A-Za-z0-9]/.test(value)) score++;
+
+    bars.forEach(function(bar) {
+        bar.style.background = "#242b35";
+    });
+
+    if (score === 0) {
+
+        strengthText.textContent =
+            "Password strength: —";
+
+    }
+
+    if (score === 1) {
+
+        bars[0].style.background =
+            "var(--red)";
+
+        strengthText.textContent =
+            "Password strength: Weak";
+
+    }
+
+    if (score === 2) {
+
+        bars[0].style.background =
+            "var(--yellow)";
+
+        bars[1].style.background =
+            "var(--yellow)";
+
+        strengthText.textContent =
+            "Password strength: Fair";
+
+    }
+
+    if (score === 3) {
+
+        bars[0].style.background =
+            "var(--cyan)";
+
+        bars[1].style.background =
+            "var(--cyan)";
+
+        bars[2].style.background =
+            "var(--cyan)";
+
+        strengthText.textContent =
+            "Password strength: Good";
+
+    }
+
+    if (score === 4) {
+
+        bars.forEach(function(bar) {
+            bar.style.background =
+                "var(--green)";
+        });
+
+        strengthText.textContent =
+            "Password strength: Strong";
+
+    }
+
+});
+
+
+/* REGISTER - FLASK + SQLITE */
+
+document
+.getElementById("registerForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const name =
+        document.getElementById("name").value.trim();
+
+    const email =
+        document.getElementById("email").value.trim();
+
+    const password =
+        document.getElementById("password").value;
+
+    const confirmPassword =
+        document.getElementById("confirmPassword").value;
+
+    const agreement =
+        document.getElementById("agreement").checked;
+
+
+    // VALIDASI PASSWORD
+    if (password !== confirmPassword) {
+
+        alert(
+            "REGISTRATION FAILED\n\n" +
+            "Password dan confirm password tidak sama."
+        );
+
+        return;
+    }
+
+
+    // VALIDASI PANJANG PASSWORD
+    if (password.length < 8) {
+
+        alert(
+            "REGISTRATION FAILED\n\n" +
+            "Password minimal 8 karakter."
+        );
+
+        return;
+    }
+
+
+    // VALIDASI AGREEMENT
+    if (!agreement) {
+
+        alert(
+            "REGISTRATION FAILED\n\n" +
+            "Harap menyetujui authorization statement."
+        );
+
+        return;
+    }
+
+
+    // KIRIM DATA KE FLASK
+    try {
+
+        const response = await fetch("/api/register", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+
+                name: name,
+                email: email,
+                password: password
+
+            })
+
+        });
+
+
+        const result = await response.json();
+
+
+        // BERHASIL
+        if (response.ok && result.success) {
+
+            alert(
+                "ACCOUNT CREATED!\n\n" +
+                "Welcome, " + name + "!\n\n" +
+                "Email: " + email
+            );
+
+            window.location.href =
+                "/login.html";
+
+        }
+
+
+        // GAGAL
+        else {
+
+            alert(
+                "REGISTRATION FAILED\n\n" +
+                result.message
+            );
+
+        }
+
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert(
+            "CONNECTION FAILED\n\n" +
+            "Tidak dapat terhubung ke Flask."
+        );
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

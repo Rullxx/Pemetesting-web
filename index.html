@@ -1,0 +1,2683 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SECURETEST // Security Operations</title>
+
+    <style>
+        /* =====================================================
+           RESET
+        ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #07090c;
+            --panel: #0c1015;
+            --panel-2: #10151c;
+            --border: #202832;
+            --text: #edf2f5;
+            --muted: #78838e;
+            --cyan: #42e8ff;
+            --green: #52f59b;
+            --yellow: #ffd166;
+            --red: #ff5c70;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family:
+                Inter,
+                ui-sans-serif,
+                system-ui,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                sans-serif;
+
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+        }
+
+
+        /* =====================================================
+           BACKGROUND
+        ===================================================== */
+
+        body::before {
+            content: "";
+
+            position: fixed;
+            inset: 0;
+
+            pointer-events: none;
+
+            background-image:
+                linear-gradient(
+                    rgba(66, 232, 255, 0.025) 1px,
+                    transparent 1px
+                ),
+                linear-gradient(
+                    90deg,
+                    rgba(66, 232, 255, 0.025) 1px,
+                    transparent 1px
+                );
+
+            background-size: 45px 45px;
+
+            mask-image:
+                linear-gradient(
+                    to bottom,
+                    black,
+                    transparent 80%
+                );
+
+            z-index: -2;
+        }
+
+        body::after {
+            content: "";
+
+            position: fixed;
+
+            width: 500px;
+            height: 500px;
+
+            top: -200px;
+            right: -150px;
+
+            border-radius: 50%;
+
+            background: rgba(66, 232, 255, 0.07);
+
+            filter: blur(100px);
+
+            pointer-events: none;
+
+            z-index: -1;
+        }
+
+
+        /* =====================================================
+           NAVBAR
+        ===================================================== */
+
+        .navbar {
+            position: fixed;
+
+            top: 18px;
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            width: min(1180px, calc(100% - 30px));
+
+            height: 64px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 18px;
+
+            background: rgba(10, 14, 18, 0.82);
+
+            border: 1px solid rgba(255,255,255,0.08);
+
+            border-radius: 18px;
+
+            backdrop-filter: blur(20px);
+
+            z-index: 100;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+
+            gap: 11px;
+
+            font-size: 15px;
+            font-weight: 800;
+
+            letter-spacing: 1px;
+        }
+
+        .brand-icon {
+            width: 35px;
+            height: 35px;
+
+            display: grid;
+            place-items: center;
+
+            border: 1px solid rgba(66,232,255,0.4);
+
+            border-radius: 10px;
+
+            color: var(--cyan);
+
+            background: rgba(66,232,255,0.06);
+
+            font-size: 16px;
+        }
+
+        .brand span {
+            color: var(--cyan);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+
+            list-style: none;
+
+            color: var(--muted);
+
+            font-size: 13px;
+        }
+
+        .nav-links a {
+            transition: 0.25s;
+        }
+
+        .nav-links a:hover {
+            color: var(--cyan);
+        }
+
+        .nav-status {
+            display: flex;
+            align-items: center;
+
+            gap: 8px;
+
+            padding: 9px 13px;
+
+            border-radius: 10px;
+
+            background: rgba(82,245,155,0.06);
+
+            border: 1px solid rgba(82,245,155,0.16);
+
+            color: var(--green);
+
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .pulse {
+            width: 7px;
+            height: 7px;
+
+            background: var(--green);
+
+            border-radius: 50%;
+
+            box-shadow:
+                0 0 0 4px rgba(82,245,155,0.08),
+                0 0 15px var(--green);
+
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            50% {
+                opacity: 0.35;
+                transform: scale(0.75);
+            }
+        }
+
+
+        /* =====================================================
+           HERO
+        ===================================================== */
+
+        .hero {
+            width: min(1180px, calc(100% - 30px));
+
+            min-height: 820px;
+
+            margin: auto;
+
+            padding-top: 150px;
+            padding-bottom: 80px;
+
+            display: grid;
+
+            grid-template-columns: 1fr 0.9fr;
+
+            gap: 70px;
+
+            align-items: center;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+
+            gap: 9px;
+
+            padding: 8px 12px;
+
+            margin-bottom: 25px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 8px;
+
+            background: rgba(255,255,255,0.025);
+
+            color: var(--muted);
+
+            font-family: monospace;
+
+            font-size: 11px;
+
+            letter-spacing: 1px;
+        }
+
+        .eyebrow b {
+            color: var(--cyan);
+        }
+
+        .hero h1 {
+            font-size: clamp(48px, 6vw, 78px);
+
+            line-height: 0.98;
+
+            letter-spacing: -4px;
+
+            max-width: 700px;
+
+            margin-bottom: 27px;
+        }
+
+        .hero h1 .outline {
+            color: transparent;
+
+            -webkit-text-stroke: 1px #6d7781;
+        }
+
+        .hero-description {
+            max-width: 600px;
+
+            color: var(--muted);
+
+            font-size: 16px;
+
+            line-height: 1.8;
+
+            margin-bottom: 32px;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+
+            gap: 12px;
+
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            min-height: 48px;
+
+            padding: 0 19px;
+
+            border-radius: 10px;
+
+            font-size: 13px;
+            font-weight: 750;
+
+            transition: 0.25s;
+
+            cursor: pointer;
+        }
+
+        .btn-main {
+            background: var(--cyan);
+
+            color: #041014;
+
+            box-shadow: 0 0 30px rgba(66,232,255,0.12);
+        }
+
+        .btn-main:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 12px 35px rgba(66,232,255,0.18);
+        }
+
+        .btn-dark {
+            border: 1px solid var(--border);
+
+            background: rgba(255,255,255,0.025);
+
+            color: var(--text);
+        }
+
+        .btn-dark:hover {
+            border-color: #3a4652;
+        }
+
+
+        /* =====================================================
+           COMMAND CENTER
+        ===================================================== */
+
+        .command-window {
+            position: relative;
+
+            background: #090d12;
+
+            border: 1px solid #26313b;
+
+            border-radius: 20px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 30px 100px rgba(0,0,0,0.5);
+
+            transform: perspective(1000px) rotateY(-4deg);
+
+            transition: 0.5s;
+        }
+
+        .command-window:hover {
+            transform:
+                perspective(1000px)
+                rotateY(0deg)
+                translateY(-5px);
+        }
+
+        .window-head {
+            height: 45px;
+
+            display: flex;
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 15px;
+
+            background: #0d1218;
+
+            border-bottom: 1px solid var(--border);
+        }
+
+        .window-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .window-dots i {
+            width: 8px;
+            height: 8px;
+
+            border-radius: 50%;
+
+            background: #35404a;
+        }
+
+        .window-title {
+            color: #65717c;
+
+            font-family: monospace;
+
+            font-size: 10px;
+
+            letter-spacing: 1px;
+        }
+
+        .window-body {
+            padding: 20px;
+
+            font-family: monospace;
+
+            font-size: 11px;
+        }
+
+        .terminal-line {
+            display: flex;
+
+            gap: 10px;
+
+            margin-bottom: 13px;
+
+            color: #84919c;
+        }
+
+        .terminal-line .time {
+            color: #4d5b66;
+        }
+
+        .terminal-line .ok {
+            color: var(--green);
+        }
+
+        .terminal-line .info {
+            color: var(--cyan);
+        }
+
+        .terminal-line .warn {
+            color: var(--yellow);
+        }
+
+        .scan-box {
+            margin-top: 22px;
+
+            padding: 18px;
+
+            border: 1px solid #1d2831;
+
+            border-radius: 12px;
+
+            background: #0c1117;
+        }
+
+        .scan-header {
+            display: flex;
+            justify-content: space-between;
+
+            margin-bottom: 14px;
+        }
+
+        .scan-header span:first-child {
+            color: #aeb7bf;
+        }
+
+        .scan-header span:last-child {
+            color: var(--green);
+        }
+
+        .progress {
+            height: 5px;
+
+            background: #172029;
+
+            border-radius: 20px;
+
+            overflow: hidden;
+        }
+
+        .progress i {
+            display: block;
+
+            width: 76%;
+            height: 100%;
+
+            background: var(--cyan);
+
+            border-radius: inherit;
+
+            animation: progress 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes progress {
+            from {
+                width: 55%;
+            }
+
+            to {
+                width: 84%;
+            }
+        }
+
+        .risk-grid {
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 8px;
+
+            margin-top: 15px;
+        }
+
+        .risk {
+            padding: 13px;
+
+            border: 1px solid #1d2730;
+
+            border-radius: 10px;
+
+            background: #0a0f14;
+        }
+
+        .risk strong {
+            display: block;
+
+            font-size: 18px;
+
+            margin-bottom: 3px;
+        }
+
+        .risk small {
+            color: #596570;
+
+            font-size: 9px;
+        }
+
+        .risk:nth-child(1) strong {
+            color: var(--red);
+        }
+
+        .risk:nth-child(2) strong {
+            color: var(--yellow);
+        }
+
+        .risk:nth-child(3) strong {
+            color: var(--green);
+        }
+
+
+        /* =====================================================
+           TRUST STRIP
+        ===================================================== */
+
+        .trust {
+            width: min(1180px, calc(100% - 30px));
+
+            margin: 0 auto 100px;
+
+            display: grid;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            border-top: 1px solid var(--border);
+
+            border-bottom: 1px solid var(--border);
+        }
+
+        .trust-item {
+            padding: 22px;
+
+            text-align: center;
+
+            color: #707c87;
+
+            font-family: monospace;
+
+            font-size: 10px;
+
+            letter-spacing: 1px;
+        }
+
+        .trust-item strong {
+            display: block;
+
+            color: var(--text);
+
+            font-family: inherit;
+
+            font-size: 18px;
+
+            margin-bottom: 5px;
+        }
+
+
+        /* =====================================================
+           SECTION
+        ===================================================== */
+
+        .section {
+            width: min(1180px, calc(100% - 30px));
+
+            margin: auto;
+
+            padding: 100px 0;
+        }
+
+        .section-top {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: end;
+
+            gap: 30px;
+
+            margin-bottom: 35px;
+        }
+
+        .section-label {
+            color: var(--cyan);
+
+            font-family: monospace;
+
+            font-size: 10px;
+
+            letter-spacing: 2px;
+
+            margin-bottom: 12px;
+        }
+
+        .section h2 {
+            font-size: clamp(30px, 4vw, 48px);
+
+            letter-spacing: -2px;
+        }
+
+        .section-top p {
+            max-width: 430px;
+
+            color: var(--muted);
+
+            font-size: 13px;
+
+            line-height: 1.7;
+        }
+
+
+        /* =====================================================
+           SERVICES
+        ===================================================== */
+
+        .services {
+            display: grid;
+
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 12px;
+        }
+
+        .service {
+            position: relative;
+
+            min-height: 230px;
+
+            padding: 28px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 16px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #0d1218,
+                    #090c10
+                );
+
+            overflow: hidden;
+
+            transition: 0.3s;
+        }
+
+        .service::after {
+            content: "";
+
+            position: absolute;
+
+            width: 150px;
+            height: 150px;
+
+            right: -70px;
+            bottom: -80px;
+
+            border-radius: 50%;
+
+            background: rgba(66,232,255,0.06);
+
+            filter: blur(20px);
+        }
+
+        .service:hover {
+            border-color: #34414c;
+
+            transform: translateY(-4px);
+        }
+
+        .service-number {
+            position: absolute;
+
+            top: 25px;
+            right: 25px;
+
+            color: #37424b;
+
+            font-family: monospace;
+
+            font-size: 11px;
+        }
+
+        .service-icon {
+            width: 43px;
+            height: 43px;
+
+            display: grid;
+            place-items: center;
+
+            border: 1px solid #27333d;
+
+            border-radius: 11px;
+
+            color: var(--cyan);
+
+            margin-bottom: 25px;
+
+            background: #0a1015;
+        }
+
+        .service h3 {
+            margin-bottom: 10px;
+
+            font-size: 18px;
+        }
+
+        .service p {
+            max-width: 420px;
+
+            color: var(--muted);
+
+            font-size: 13px;
+
+            line-height: 1.7;
+        }
+
+        .service-tag {
+            display: inline-block;
+
+            margin-top: 20px;
+
+            padding: 5px 8px;
+
+            border-radius: 5px;
+
+            background: #101920;
+
+            color: #72808a;
+
+            font-family: monospace;
+
+            font-size: 9px;
+        }
+
+
+        /* =====================================================
+           WORKFLOW
+        ===================================================== */
+
+        .workflow {
+            display: grid;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            border: 1px solid var(--border);
+
+            border-radius: 16px;
+
+            overflow: hidden;
+        }
+
+        .workflow-item {
+            min-height: 190px;
+
+            padding: 25px;
+
+            background: #0b1015;
+
+            border-right: 1px solid var(--border);
+        }
+
+        .workflow-item:last-child {
+            border-right: none;
+        }
+
+        .workflow-num {
+            color: #39444e;
+
+            font-family: monospace;
+
+            font-size: 12px;
+
+            margin-bottom: 35px;
+        }
+
+        .workflow h3 {
+            font-size: 15px;
+
+            margin-bottom: 9px;
+        }
+
+        .workflow p {
+            color: var(--muted);
+
+            font-size: 11px;
+
+            line-height: 1.7;
+        }
+
+
+        /* =====================================================
+           CTA
+        ===================================================== */
+
+        .cta {
+            width: min(1180px, calc(100% - 30px));
+
+            margin: 50px auto 100px;
+
+            padding: 55px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 30px;
+
+            border: 1px solid #26333c;
+
+            border-radius: 20px;
+
+            background:
+                radial-gradient(
+                    circle at 80% 50%,
+                    rgba(66,232,255,0.09),
+                    transparent 35%
+                ),
+                #0b1015;
+        }
+
+        .cta-label {
+            color: var(--cyan);
+
+            font-family: monospace;
+
+            font-size: 10px;
+
+            margin-bottom: 12px;
+
+            letter-spacing: 2px;
+        }
+
+        .cta h2 {
+            font-size: clamp(25px, 4vw, 42px);
+
+            letter-spacing: -1px;
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        footer {
+            width: min(1180px, calc(100% - 30px));
+
+            margin: auto;
+
+            padding: 30px 0 45px;
+
+            border-top: 1px solid var(--border);
+
+            display: flex;
+
+            justify-content: space-between;
+
+            color: #596570;
+
+            font-family: monospace;
+
+            font-size: 10px;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 850px) {
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+
+                gap: 45px;
+
+                padding-top: 130px;
+            }
+
+            .hero h1 {
+                letter-spacing: -2px;
+            }
+
+            .command-window {
+                transform: none;
+            }
+
+            .trust {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .services {
+                grid-template-columns: 1fr;
+            }
+
+            .workflow {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .workflow-item:nth-child(2) {
+                border-right: none;
+            }
+
+            .workflow-item:nth-child(-n+2) {
+                border-bottom: 1px solid var(--border);
+            }
+
+            .cta {
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                padding: 35px;
+            }
+        }
+
+
+        @media (max-width: 500px) {
+
+            .navbar {
+                height: 58px;
+
+                top: 10px;
+            }
+
+            .nav-status {
+                display: none;
+            }
+
+            .hero {
+                padding-top: 110px;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .hero-description {
+                font-size: 14px;
+            }
+
+            .trust {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .trust-item {
+                padding: 18px 8px;
+            }
+
+            .risk-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .workflow {
+                grid-template-columns: 1fr;
+            }
+
+            .workflow-item {
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .workflow-item:last-child {
+                border-bottom: none;
+            }
+
+            footer {
+                flex-direction: column;
+
+                gap: 10px;
+            }
+        }
+      
+      .auth-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 30px;
+}
+
+.auth-buttons a {
+    text-decoration: none;
+    padding: 13px 24px;
+    border-radius: 8px;
+    font-family: monospace;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: 0.2s ease;
+}
+
+.btn-login {
+    background: transparent;
+    border: 1px solid #00ff9d;
+    color: #00ff9d;
+}
+
+.btn-login:hover {
+    background: #00ff9d;
+    color: #07100c;
+    box-shadow: 0 0 18px rgba(0, 255, 157, 0.4);
+}
+
+.btn-register {
+    background: #00ff9d;
+    border: 1px solid #00ff9d;
+    color: #07100c;
+}
+
+.btn-register:hover {
+    box-shadow: 0 0 18px rgba(0, 255, 157, 0.5);
+    transform: translateY(-2px);
+}
+    
+        /* ACCOUNT CENTER */
+
+        .account-menu {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 20px;
+    width: 230px;
+    padding: 18px;
+    background: rgba(7, 12, 18, 0.98);
+    border: 1px solid #42e8ff;
+    border-radius: 10px;
+    box-shadow: 0 0 25px rgba(66, 232, 255, 0.18);
+    z-index: 9999;
+}
+
+.account-menu-header {
+    color: #42e8ff;
+    font-family: monospace;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.account-user-name {
+    color: #edf2f5;
+    font-family: monospace;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.account-user-email {
+    color: #9aa7b2;
+    font-family: monospace;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.account-menu-status {
+    color: #9aa7b2;
+    font-family: monospace;
+    font-size: 13px;
+}
+
+.account-menu-item {
+    display: block;
+    margin-top: 16px;
+    padding: 10px 12px;
+    color: #e8faff;
+    border: 1px solid rgba(66, 232, 255, 0.35);
+    border-radius: 6px;
+    text-decoration: none;
+    font-family: monospace;
+    transition: 0.2s;
+}
+
+.logout-button {
+    width: 100%;
+    box-sizing: border-box;
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+}
+
+.account-menu-item:hover {
+    color: #041014;
+    background: #42e8ff;
+    border-color: #42e8ff;
+}
+
+      /* =========================================
+   HOW SECURETEST WORKS
+========================================= */
+
+#how-it-works {
+    margin-top: 100px;
+}
+
+#how-it-works .section-top {
+    margin-bottom: 55px;
+}
+
+#how-it-works .section-top p {
+    max-width: 520px;
+}
+
+.process {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.process-step {
+    position: relative;
+    min-height: 260px;
+    padding: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.1803921568627451);
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.6509803921568628);
+    transition: 0.25s ease;
+}
+
+.process-step:hover {
+    border-color: #3b9cff;
+    transform: translateY(-5px);
+    box-shadow: 0 0 25rgba(59,156,255,0.10);
+}
+
+.process-number {
+    display: block;
+    color: #3b9cff;
+    font-family: monospace;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 35px;
+}
+
+.process-icon {
+    color: #3b9cff;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.process-step h3 {
+    margin: 0 0 12px;
+    color: #e8fff3;
+    font-size: 20px;
+}
+
+.process-step p {
+    margin: 0;
+    color: #ffffff;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    #how-it-works {
+        margin-top: 70px;
+    }
+
+    #how-it-works .section-top {
+        display: block;
+    }
+
+    #how-it-works .section-top h2 {
+        max-width: 100%;
+    }
+
+    #how-it-works .section-top p {
+        margin-top: 25px;
+        max-width: 100%;
+    }
+
+    .process {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .process-step {
+        min-height: auto;
+    }
+
+}
+
+      /* =========================================
+   SERVICE SELECTOR
+========================================= */
+
+#services .section-title {
+    margin-bottom: 18px;
+    color: var(--muted);
+    font-family: monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+#services .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+#services .service-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    min-height: 160px;
+    padding: 22px;
+    text-align: left;
+    color: var(--text);
+    background: linear-gradient(145deg, #0d1218, #090c10);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+#services .service-card:hover,
+#services .service-card.active {
+    border-color: var(--cyan);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px rgba(66, 232, 255, 0.08);
+}
+
+#services .service-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 36px;
+    margin: 0;
+    color: var(--cyan);
+    background: rgba(66, 232, 255, 0.06);
+    border: 1px solid rgba(66, 232, 255, 0.22);
+    border-radius: 8px;
+    font-family: monospace;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+#services .service-name {
+    font-size: 15px;
+    font-weight: 750;
+}
+
+#services .service-short {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+#services .detail-panel {
+    padding: 28px;
+    background: #0b1015;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+#services .detail-label {
+    margin-bottom: 14px;
+    color: var(--cyan);
+    font-family: monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+#services .detail-panel h3 {
+    margin-bottom: 12px;
+    font-size: 22px;
+}
+
+#services .detail-description {
+    max-width: 720px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+#services .scope-title {
+    margin: 22px 0 10px;
+    color: var(--text);
+    font-family: monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+#services .scope-list {
+    padding-left: 19px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+#services .detail-actions {
+    margin-top: 24px;
+}
+
+#services .action-button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    color: #041014;
+    background: var(--cyan);
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 800;
+    transition: 0.2s ease;
+}
+
+#services .action-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(66, 232, 255, 0.15);
+}
+
+@media (max-width: 600px) {
+    #services .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #services .service-card {
+        min-height: 130px;
+    }
+
+    #services .detail-panel {
+        padding: 20px;
+    }
+}
+
+   /* TRUST CARDS */
+
+.trust {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 28px auto;
+}
+
+.trust-item {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 9px;
+    padding: 18px 16px;
+    background: linear-gradient(
+        145deg,
+        rgba(17, 28, 43, 0.95),
+        rgba(10, 16, 26, 0.95)
+    );
+    border: 1px solid rgba(85, 230, 255, 0.2);
+    border-radius: 10px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);
+    transition: border-color 0.2s ease, transform 0.2s ease,
+                background 0.2s ease;
+}
+
+.trust-item:hover {
+    transform: translateY(-3px);
+    border-color: rgba(85, 230, 255, 0.6);
+    background: linear-gradient(
+        145deg,
+        rgba(18, 39, 57, 0.98),
+        rgba(10, 20, 32, 0.98)
+    );
+}
+
+.trust-item strong {
+    color: var(--cyan);
+    font-family: monospace;
+    font-size: clamp(18px, 2.2vw, 25px);
+    line-height: 1.15;
+    letter-spacing: 0.5px;
+    overflow-wrap: anywhere;
+}
+
+.trust-item span {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    line-height: 1.4;
+}
+
+@media (max-width: 700px) {
+    .trust {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .trust-item {
+        padding: 15px 13px;
+    }
+}
+
+      /* SCROLL REVEAL */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+        opacity 0.65s ease,
+        transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+    will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Hormati pengaturan reduce motion */
+@media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+        transition: none;
+        will-change: auto;
+    }
+}
+      
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         NAVBAR
+    ===================================================== -->
+
+    <nav class="navbar">
+
+        <div class="brand">
+
+    <a href="login.html" class="brand-icon" id="accountButton">
+    ◈
+    </a>
+
+    SECURE<span>TEST</span>
+
+</div>
+
+        <div id="accountMenu" class="account-menu">
+
+    <div class="account-menu-header">
+        ACCOUNT CENTER
+    </div>
+
+    <div class="account-user-name" id="accountUserName">
+        Loading...
+    </div>
+
+    <div class="account-user-email" id="accountUserEmail">
+        Loading...
+    </div>
+
+    <a href="profile.html" class="account-menu-item">
+        Profile
+    </a>
+    
+    <button
+    type="button"
+    class="account-menu-item"
+    id="logoutButton">
+    Logout
+</button>
+
+</div>
+
+        <ul class="nav-links">
+
+            <li>
+                <a href="#services">Services</a>
+            </li>
+
+            <li>
+                <a href="#workflow">Workflow</a>
+            </li>
+
+            <li>
+                <a href="#platform">Platform</a>
+            </li>
+
+        </ul>
+
+
+        <div class="nav-status">
+
+            <i class="pulse"></i>
+
+            SYSTEM ONLINE
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- =====================================================
+         HERO
+    ===================================================== -->
+
+    <main>
+
+        <section class="hero">
+
+            <div>
+
+                <div class="eyebrow">
+
+                    <b>SECURETEST</b>
+
+                    // SECURITY OPERATIONS PLATFORM
+
+                </div>
+
+
+                <h1>
+
+                    Find the
+                    <span class="outline">
+                        weak point.
+                    </span>
+
+                    <br>
+
+                    Fix it
+                    <span style="color: var(--cyan);">
+                        first.
+                    </span>
+
+                </h1>
+
+
+                <p class="hero-description">
+
+                    SecureTest membantu organisasi melakukan
+                    security assessment secara terstruktur —
+                    mulai dari request, scope, assessment,
+                    hingga laporan hasil pengujian.
+
+                </p>
+
+
+                <div class="hero-actions">
+
+                    <a
+                        href="#services"
+                        class="btn btn-main"
+                    >
+                        Explore Security →
+                    </a>
+
+
+                    <a
+                        href="#workflow"
+                        class="btn btn-dark"
+                    >
+                        View Workflow
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- COMMAND CENTER -->
+
+            <div class="command-window">
+
+                <div class="window-head">
+
+                    <div class="window-dots">
+
+                        <i></i>
+                        <i></i>
+                        <i></i>
+
+                    </div>
+
+
+                    <div class="window-title">
+
+                        securetest://operations
+
+                    </div>
+
+
+                    <span style="color:#52f59b;">
+                        ● LIVE
+                    </span>
+
+                </div>
+
+
+                <div class="window-body">
+
+                    <div class="terminal-line">
+
+                        <span class="time">
+                            18:42:01
+                        </span>
+
+                        <span class="info">
+                            SYSTEM
+                        </span>
+
+                        <span>
+                            Initializing security workspace...
+                        </span>
+
+                    </div>
+
+
+                    <div class="terminal-line">
+
+                        <span class="time">
+                            18:42:03
+                        </span>
+
+                        <span class="ok">
+                            OK
+                        </span>
+
+                        <span>
+                            Authorization verified
+                        </span>
+
+                    </div>
+
+
+                    <div class="terminal-line">
+
+                        <span class="time">
+                            18:42:07
+                        </span>
+
+                        <span class="info">
+                            INFO
+                        </span>
+
+                        <span>
+                            Assessment scope loaded
+                        </span>
+
+                    </div>
+
+
+                    <div class="terminal-line">
+
+                        <span class="time">
+                            18:42:12
+                        </span>
+
+                        <span class="warn">
+                            WAIT
+                        </span>
+
+                        <span>
+                            Preparing assessment...
+                        </span>
+
+                    </div>
+
+
+                    <div class="scan-box">
+
+                        <div class="scan-header">
+
+                            <span>
+                                SECURITY ASSESSMENT
+                            </span>
+
+                            <span>
+                                ACTIVE
+                            </span>
+
+                        </div>
+
+
+                        <div class="progress">
+
+                            <i></i>
+
+                        </div>
+
+
+                        <div class="risk-grid">
+
+                            <div class="risk">
+
+                                <strong>
+                                    02
+                                </strong>
+
+                                <small>
+                                    HIGH RISK
+                                </small>
+
+                            </div>
+
+
+                            <div class="risk">
+
+                                <strong>
+                                    05
+                                </strong>
+
+                                <small>
+                                    MEDIUM
+                                </small>
+
+                            </div>
+
+
+                            <div class="risk">
+
+                                <strong>
+                                    18
+                                </strong>
+
+                                <small>
+                                    LOW RISK
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             TRUST
+        ===================================================== -->
+
+        <div class="trust">
+
+    <div class="trust-item">
+        <strong>01</strong>
+        <span>AUTHORIZED</span>
+    </div>
+
+    <div class="trust-item">
+        <strong>24/7</strong>
+        <span>MONITORING</span>
+    </div>
+
+    <div class="trust-item">
+        <strong>100%</strong>
+        <span>DOCUMENTED</span>
+    </div>
+
+    <div class="trust-item">
+        <strong>END-TO-END</strong>
+        <span>REPORTING</span>
+    </div>
+
+</div>
+
+
+          
+
+        </>
+
+
+
+        <!-- =====================================================
+             SERVICES
+        ===================================================== -->
+
+        
+<section class="section" id="services">
+    <div class="section-top">
+        <div>
+            <div class="section-label">
+                // 01 — CAPABILITIES
+            </div>
+            <h2>Security Services</h2>
+        </div>
+
+        <p>
+            Pilih jenis assessment sesuai kebutuhan sistem
+            dan ruang lingkup pengujian yang telah disepakati.
+        </p>
+    </div>
+
+    <h3 class="section-title">SELECT A SERVICE</h3>
+
+    <div class="services-grid" aria-label="Security services">
+        <button class="service-card active" type="button" data-service="web">
+            <span class="service-icon">WEB</span>
+            <span class="service-name">Web Security Assessment</span>
+            <span class="service-short">Review web application security and access controls.</span>
+        </button>
+
+        <button class="service-card" type="button" data-service="api">
+            <span class="service-icon">API</span>
+            <span class="service-name">API Security Assessment</span>
+            <span class="service-short">Review API design, authentication, and data access.</span>
+        </button>
+
+        <button class="service-card" type="button" data-service="mobile">
+            <span class="service-icon">APP</span>
+            <span class="service-name">Mobile Security Assessment</span>
+            <span class="service-short">Review mobile application security considerations.</span>
+        </button>
+
+        <button class="service-card" type="button" data-service="config">
+            <span class="service-icon">CFG</span>
+            <span class="service-name">Configuration Review</span>
+            <span class="service-short">Review system configuration against agreed requirements.</span>
+        </button>
+    </div>
+
+    <div class="detail-panel" aria-live="polite">
+        <div class="detail-label">// SERVICE DETAIL</div>
+        <h3 id="detailTitle">Web Security Assessment</h3>
+        <p class="detail-description" id="detailDescription">
+            A structured review of an authorized web application to identify
+            security concerns within the agreed assessment scope.
+        </p>
+
+        <h4 class="scope-title">SCOPE</h4>
+        <ul class="scope-list" id="scopeList">
+            <li>Application review</li>
+            <li>Authentication review</li>
+            <li>Access control review</li>
+        </ul>
+
+        <div class="detail-actions">
+            <a href="request.html?service=Web%20Security%20Assessment"
+               class="action-button"
+               id="requestServiceButton">
+                REQUEST ASSESSMENT →
+            </a>
+        </div>
+    </div>
+</section>
+
+
+
+        <!-- =====================================================
+             WORKFLOW
+        ===================================================== -->
+
+        <section class="section" id="workflow">
+
+            <div class="section-top">
+
+                <div>
+
+                    <div class="section-label">
+                        // 02 — WORKFLOW
+                    </div>
+
+                    <h2>
+                        From Request<br>
+                        To Report.
+                    </h2>
+
+                </div>
+
+
+                <p>
+
+                    Semua proses tercatat di dalam
+                    platform agar client dapat memantau
+                    progress project dengan jelas.
+
+                </p>
+
+            </div>
+
+
+            <div class="workflow">
+
+
+                <div class="workflow-item">
+
+                    <div class="workflow-num">
+                        01 / REQUEST
+                    </div>
+
+                    <h3>
+                        Submit Request
+                    </h3>
+
+                    <p>
+                        Client memilih layanan dan
+                        mengirim detail kebutuhan
+                        assessment.
+                    </p>
+
+                </div>
+
+
+
+                <div class="workflow-item">
+
+                    <div class="workflow-num">
+                        02 / SCOPE
+                    </div>
+
+                    <h3>
+                        Define Scope
+                    </h3>
+
+                    <p>
+                        Target dan ruang lingkup
+                        pengujian ditentukan bersama
+                        sebelum assessment.
+                    </p>
+
+                </div>
+
+
+
+                <div class="workflow-item">
+
+                    <div class="workflow-num">
+                        03 / ASSESS
+                    </div>
+
+                    <h3>
+                        Security Assessment
+                    </h3>
+
+                    <p>
+                        Assessment dilakukan sesuai
+                        scope dan authorization yang
+                        telah ditetapkan.
+                    </p>
+
+                </div>
+
+
+
+                <div class="workflow-item">
+
+                    <div class="workflow-num">
+                        04 / REPORT
+                    </div>
+
+                    <h3>
+                        Final Report
+                    </h3>
+
+                    <p>
+                        Hasil assessment disusun
+                        menjadi laporan dan rekomendasi
+                        perbaikan.
+                    </p>
+
+                </div>
+
+
+            </div>
+          
+          
+        </section>
+
+
+
+        <!-- =====================================================
+             PLATFORM
+        ===================================================== -->
+
+        <section class="section" id="platform">
+
+            <div class="section-top">
+
+                <div>
+
+                    <div class="section-label">
+                        // 03 — PLATFORM
+                    </div>
+
+                    <h2>
+                        One Workspace.<br>
+                          Total Visibility.
+                    </h2>
+
+                </div>
+
+
+                <p>
+
+                    <p>
+    Seluruh project assessment, progress,
+    dan hasil testing dikelola melalui
+    satu workspace SecureTest.
+</p>
+
+                
+
+            </div>
+
+
+            <div class="services">
+
+
+                <article class="service">
+
+                    <span class="service-number">
+                        CLIENT
+                    </span>
+
+                    <div class="service-icon">
+                        ◌
+                    </div>
+
+                    <h3>
+                        Client Dashboard
+                    </h3>
+
+                    <p>
+                        Pantau request, status project,
+                        progress assessment, dan laporan
+                        dalam satu dashboard.
+                    </p>
+
+<a href="dashboard.html">OPEN DASHBOARD →</a>
+                  
+</article>
+                
+
+
+
+                <article class="service">
+
+                    <span class="service-number">
+                        ADMIN
+                    </span>
+
+                    <div class="service-icon">
+                        ◆
+                    </div>
+
+                    <h3>
+                        Admin Control
+                    </h3>
+
+                    <p>
+                        Kelola client, layanan, project,
+                        assignment tester, dan laporan.
+                    </p>
+
+                </article>
+
+
+            </div>
+
+        </section>
+
+      <!--
+==================================================
+HOW SECURETEST WORKS
+==================================================
+-->
+
+<section class="section" id="how-it-works">
+
+    <div class="section-top">
+
+        <div>
+
+            <div class="section-label">
+                // 04 — HOW IT WORKS
+            </div>
+
+            <h2>
+                From Request<br>
+                to Security Report.
+            </h2>
+
+        </div>
+
+        <p>
+            SecureTest membantu mengelola proses
+            security assessment secara terstruktur,
+            mulai dari pengajuan hingga laporan.
+        </p>
+
+    </div>
+
+
+    <div class="process">
+
+        <article class="process-step">
+
+            <span class="process-number">
+                01
+            </span>
+
+            <div class="process-icon">
+                →
+            </div>
+
+            <h3>
+                Request
+            </h3>
+
+            <p>
+                Submit an assessment request
+                with your project and target details.
+            </p>
+
+        </article>
+
+
+        <article class="process-step">
+
+            <span class="process-number">
+                02
+            </span>
+
+            <div class="process-icon">
+                ◈
+            </div>
+
+            <h3>
+                Assessment
+            </h3>
+
+            <p>
+                An authorized security assessment
+                is planned according to the project scope.
+            </p>
+
+        </article>
+
+
+        <article class="process-step">
+
+            <span class="process-number">
+                03
+            </span>
+
+            <div class="process-icon">
+                +
+            </div>
+
+            <h3>
+                Track
+            </h3>
+
+            <p>
+                Monitor your assessment status
+                and project progress from one dashboard.
+            </p>
+
+        </article>
+
+
+        <article class="process-step">
+
+            <span class="process-number">
+                04
+            </span>
+
+            <div class="process-icon">
+                ✓
+            </div>
+
+            <h3>
+                Report
+            </h3>
+
+            <p>
+                Review the assessment results
+                and security findings in the final report.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+
+        <!-- =====================================================
+             CTA
+        ===================================================== -->
+
+        
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+         FOOTER
+    ===================================================== -->
+
+    <footer>
+
+        <span>
+            SECURETEST // SECURITY OPERATIONS PLATFORM
+        </span>
+
+        <span>
+            <span id="clock">00:00:00</span>
+            // SYSTEM ONLINE
+        </span>
+
+    </footer>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ===================================================== -->
+
+    <script>
+
+        /* LIVE CLOCK */
+
+        function updateClock() {
+
+            const now = new Date();
+
+            const time =
+                now.toLocaleTimeString(
+                    "id-ID",
+                    {
+                        hour12: false
+                    }
+                );
+
+            document.getElementById("clock")
+                .textContent = time;
+
+        }
+
+        updateClock();
+
+        setInterval(updateClock, 1000);
+
+
+
+        /* CTA */
+
+        function startProject(event) {
+
+    event.preventDefault();
+
+    window.location.href = "request.html";
+
+}
+
+
+
+        /* SIMPLE TERMINAL EFFECT */
+
+        const terminalMessages = [
+            "Checking workspace integrity...",
+            "Authorization status: VERIFIED",
+            "Assessment environment: READY",
+            "Waiting for project scope..."
+        ];
+
+        let messageIndex = 0;
+
+
+        setInterval(() => {
+
+            const lines =
+                document.querySelectorAll(
+                    ".terminal-line span:last-child"
+                );
+
+            if (lines.length > 0) {
+
+                lines[
+                    lines.length - 1
+                ].textContent =
+                    terminalMessages[messageIndex];
+
+                messageIndex++;
+
+                if (
+                    messageIndex >=
+                    terminalMessages.length
+                ) {
+                    messageIndex = 0;
+                }
+
+            }
+
+        }, 3000);
+     
+              /* CHECK LOGIN SESSION */
+
+        async function checkLogin() {
+
+            try {
+
+                const response =
+                    await fetch("/api/me");
+
+                if (response.ok) {
+
+                    const data =
+                        await response.json();
+                
+const accountUserName =
+    document.getElementById("accountUserName");
+
+const accountUserEmail =
+    document.getElementById("accountUserEmail");
+
+if (accountUserName) {
+
+    accountUserName.textContent =
+        data.user.name;
+
+}
+
+if (accountUserEmail) {
+
+    accountUserEmail.textContent =
+        data.user.email;
+
+}
+ 
+                                     const accountButton =
+                            document.getElementById("accountButton");
+
+                if (accountButton) {
+
+    accountButton.dataset.loggedIn = "true";
+
+    accountButton.href = "#";
+
+    accountButton.addEventListener("click", function(event) {
+
+        event.preventDefault();
+
+        const accountMenu =
+            document.getElementById("accountMenu");
+
+        if (accountMenu) {
+
+            accountMenu.style.display =
+                accountMenu.style.display === "block"
+                    ? "none"
+                    : "block";
+
+        }
+
+    });
+
+}
+
+                    console.log(
+                        "Logged in as:",
+                        data.user.name
+                    );
+
+                } else {
+
+                    console.log(
+                        "User is not logged in."
+                    );
+
+                }
+
+            } catch (error) {
+
+                console.error(
+                    "Session check failed:",
+                    error
+                );
+
+            }
+
+        }
+
+        checkLogin();
+
+document
+.getElementById("logoutButton")
+.addEventListener("click", async function() {
+
+    try {
+
+        const response =
+            await fetch("/api/logout", {
+                method: "POST"
+            });
+
+        const data =
+            await response.json();
+
+        if (response.ok) {
+
+            window.location.href =
+                "index.html";
+
+        } else {
+
+            alert(
+                data.message ||
+                "Logout failed."
+            );
+
+        }
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert(
+            "Unable to logout."
+        );
+
+    }
+
+});
+
+       /* SERVICE SELECTOR */
+
+    (function () {
+    const serviceData = {
+        web: {
+            title: "Web Security Assessment",
+            description: "A structured review of an authorized web application to identify security concerns within the agreed assessment scope.",
+            scope: [
+                "Application review",
+                "Authentication review",
+                "Access control review"
+            ]
+        },
+        api: {
+            title: "API Security Assessment",
+            description: "A review of an authorized API's design and security controls, within the agreed assessment scope.",
+            scope: [
+                "API endpoint and documentation review",
+                "Authentication and authorization review",
+                "Data access and validation review"
+            ]
+        },
+        mobile: {
+            title: "Mobile Security Assessment",
+            description: "A review of an authorized mobile application and its security-related implementation, within the agreed scope.",
+            scope: [
+                "Application configuration review",
+                "Data storage and handling review",
+                "Authentication and session review"
+            ]
+        },
+        config: {
+            title: "Configuration Review",
+            description: "A review of system configuration against agreed security requirements and documented scope.",
+            scope: [
+                "Configuration baseline review",
+                "Access and permissions review",
+                "Security settings review"
+            ]
+        }
+    };
+
+    const cards = document.querySelectorAll("#services .service-card");
+    const title = document.getElementById("detailTitle");
+    const description = document.getElementById("detailDescription");
+    const scopeList = document.getElementById("scopeList");
+    const requestButton = document.getElementById("requestServiceButton");
+
+    if (!cards.length || !title || !description || !scopeList || !requestButton) {
+        return;
+    }
+
+    let selectedServiceKey = "web";
+
+    function selectService(serviceKey) {
+        const service = serviceData[serviceKey];
+        if (!service) return;
+
+        selectedServiceKey = serviceKey;
+
+        cards.forEach(function (card) {
+            const isActive = card.dataset.service === serviceKey;
+            card.classList.toggle("active", isActive);
+            card.setAttribute("aria-pressed", String(isActive));
+        });
+
+        title.textContent = service.title;
+        description.textContent = service.description;
+
+        scopeList.replaceChildren();
+
+        service.scope.forEach(function (item) {
+            const li = document.createElement("li");
+            li.textContent = item;
+            scopeList.appendChild(li);
+        });
+
+        requestButton.href =
+            "request.html?service=" +
+            encodeURIComponent(service.title);
+    }
+
+    requestButton.addEventListener("click", async function (event) {
+        event.preventDefault();
+
+        const selectedService = serviceData[selectedServiceKey];
+        if (!selectedService) return;
+
+        const requestUrl =
+            "request.html?service=" +
+            encodeURIComponent(selectedService.title);
+
+        try {
+            const response = await fetch("/api/me");
+
+            if (response.ok) {
+                window.location.href = requestUrl;
+            } else if (response.status === 401) {
+                const returnTo = "index.html#services";
+                window.location.href =
+                    "login.html?next=" + encodeURIComponent(returnTo);
+            } else {
+                alert("Gagal memeriksa sesi. Coba lagi.");
+            }
+        } catch (error) {
+            console.error("Session check failed:", error);
+            alert("Server tidak bisa dihubungi. Coba lagi.");
+        }
+    });
+
+    cards.forEach(function (card) {
+        card.addEventListener("click", function () {
+            selectService(card.dataset.service);
+        });
+    });
+
+    selectService("web");
+})();
+    
+      
+    </script>
+
+  <script>
+document.addEventListener("DOMContentLoaded", () => {
+    const elements = document.querySelectorAll(
+        ".trust-item, .section-top, .service-card, .detail-panel, " +
+        ".workflow-item, .service, .process-step, .cta"
+    );
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+    }
+
+    if (!("IntersectionObserver" in window)) {
+        return;
+    }
+
+    elements.forEach((element, index) => {
+        element.classList.add("reveal");
+        element.style.transitionDelay = `${(index % 4) * 80}ms`;
+    });
+
+    const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.12
+    });
+
+    elements.forEach((element) => observer.observe(element));
+});
+</script>
+  
+</body>
+</html>

@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SecureTest // Login</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #07090d;
+    --panel: #0d1118;
+    --panel2: #111720;
+    --line: #202936;
+    --text: #e8edf5;
+    --muted: #737f91;
+    --cyan: #55e6ff;
+    --green: #55f2a3;
+    --red: #ff657a;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* GRID BACKGROUND */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(85,230,255,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(85,230,255,.06) 1px, transparent 1px);
+    background-size: 45px 45px;
+    opacity: .5;
+}
+
+/* GLOW */
+
+.glow {
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border: 1px solid rgba(85,230,255,.12);
+    border-radius: 50%;
+    box-shadow:
+        0 0 80px rgba(85,230,255,.08),
+        inset 0 0 80px rgba(85,230,255,.04);
+}
+
+.glow.one {
+    top: -150px;
+    left: -120px;
+}
+
+.glow.two {
+    bottom: -160px;
+    right: -100px;
+}
+
+/* LOGIN CONTAINER */
+
+.container {
+    width: min(900px, 92%);
+    min-height: 560px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: rgba(13,17,24,.95);
+    border: 1px solid var(--line);
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 30px 100px rgba(0,0,0,.5);
+}
+
+/* LEFT */
+
+.info {
+    padding: 55px 45px;
+    border-right: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+}
+
+.logo {
+    font-size: 19px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--cyan);
+}
+
+.system {
+    margin-top: 90px;
+}
+
+.system-label {
+    color: var(--cyan);
+    font-family: monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.system h1 {
+    font-size: clamp(30px, 5vw, 52px);
+    line-height: 1;
+    margin-bottom: 20px;
+}
+
+.system p {
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 13px;
+    max-width: 330px;
+}
+
+/* TERMINAL */
+
+.terminal {
+    margin-top: 40px;
+    border: 1px solid var(--line);
+    background: #080b10;
+    padding: 15px;
+    font-family: monospace;
+    font-size: 10px;
+}
+
+.terminal-top {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 15px;
+}
+
+.circle {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #303742;
+}
+
+.terminal-line {
+    margin: 8px 0;
+    color: #687587;
+}
+
+.terminal-line span {
+    color: var(--green);
+}
+
+/* RIGHT */
+
+.login {
+    padding: 55px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.login-label {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.login h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.login-sub {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 35px;
+}
+
+/* FORM */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    color: #a8b2c1;
+    font-size: 11px;
+    margin-bottom: 8px;
+    letter-spacing: .5px;
+}
+
+.input-wrap {
+    position: relative;
+}
+
+input {
+    width: 100%;
+    padding: 14px 15px;
+    background: var(--panel2);
+    border: 1px solid var(--line);
+    outline: none;
+    color: white;
+    border-radius: 5px;
+    font-size: 13px;
+    transition: .2s;
+}
+
+input:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 2px rgba(85,230,255,.06);
+}
+
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 11px;
+}
+
+/* OPTIONS */
+
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    font-size: 10px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--muted);
+}
+
+.remember input {
+    width: auto;
+    accent-color: var(--cyan);
+}
+
+.forgot {
+    color: var(--cyan);
+    text-decoration: none;
+}
+
+/* BUTTON */
+
+.login-btn {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--cyan);
+    background: var(--cyan);
+    color: #061016;
+    font-weight: bold;
+    letter-spacing: 1px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.login-btn:hover {
+    box-shadow: 0 0 25px rgba(85,230,255,.2);
+    transform: translateY(-1px);
+}
+
+.login-btn:active {
+    transform: translateY(0);
+}
+
+/* DIVIDER */
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 25px 0;
+    color: #4e5968;
+    font-size: 9px;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: var(--line);
+}
+
+/* REGISTER */
+
+.register {
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.register a {
+    color: var(--cyan);
+    text-decoration: none;
+}
+
+/* SECURITY */
+
+.security {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 25px;
+    color: var(--green);
+    font-family: monospace;
+    font-size: 9px;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+    body {
+        overflow-y: auto;
+        padding: 25px 0;
+    }
+
+    .container {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .info {
+        display: none;
+    }
+
+    .login {
+        padding: 45px 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow one"></div>
+<div class="glow two"></div>
+
+<div class="container">
+
+    <!-- INFORMATION PANEL -->
+
+    <section class="info">
+
+        <div class="logo">
+            SECURE<span>TEST</span>
+        </div>
+
+        <div class="system">
+
+            <div class="system-label">
+                // SECURITY OPERATIONS
+            </div>
+
+            <h1>
+                SECURE<br>
+                ACCESS.
+            </h1>
+
+            <p>
+                Access your security assessment workspace,
+                monitor projects, and manage authorized
+                assessment requests.
+            </p>
+
+            <div class="terminal">
+
+                <div class="terminal-top">
+                    <div class="circle"></div>
+                    <div class="circle"></div>
+                    <div class="circle"></div>
+                </div>
+
+                <div class="terminal-line">
+                    > initializing secure session...
+                </div>
+
+                <div class="terminal-line">
+                    > identity verification: <span>READY</span>
+                </div>
+
+                <div class="terminal-line">
+                    > encryption layer: <span>ACTIVE</span>
+                </div>
+
+                <div class="terminal-line">
+                    > system status: <span>ONLINE</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- LOGIN PANEL -->
+
+    <section class="login">
+
+        <div class="login-label">
+            CLIENT PORTAL
+        </div>
+
+        <h2>Welcome back.</h2>
+
+        <p class="login-sub">
+            Sign in to access your SecureTest dashboard.
+        </p>
+
+
+        <form id="loginForm">
+    <div id="loginMessage" role="status" aria-live="polite"
+         style="display:none; margin-bottom:18px; font-size:12px;">
+    </div>
+
+            <div class="form-group">
+
+                <label for="email">
+                    EMAIL ADDRESS
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="client@example.com"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="password">
+                    PASSWORD
+                </label>
+
+                <div class="input-wrap">
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        onclick="togglePassword()"
+                        id="toggleBtn"
+                    >
+                        SHOW
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="options">
+
+                <label class="remember">
+
+                    <input type="checkbox" id="remember">
+
+                    Remember me
+
+                </label>
+
+                <a href="#" class="forgot"
+                   onclick="forgotPassword(event)">
+                    Forgot password?
+                </a>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="login-btn"
+            >
+                AUTHENTICATE →
+            </button>
+
+        </>
+
+
+        <div class="divider">
+            OR
+        </div>
+
+
+        <div class="register">
+
+            Don't have an account?
+
+            <a href="register.html">
+                Create account
+            </a>
+
+        </div>
+
+
+        <div class="security">
+            ● SECURE CONNECTION &nbsp; // &nbsp; TLS
+        </div>
+
+    </section>
+
+</div>
+
+
+<script>
+
+/* SHOW / HIDE PASSWORD */
+
+function togglePassword() {
+
+    const password =
+        document.getElementById("password");
+
+    const button =
+        document.getElementById("toggleBtn");
+
+    if (password.type === "password") {
+
+        password.type = "text";
+        button.textContent = "HIDE";
+
+    } else {
+
+        password.type = "password";
+        button.textContent = "SHOW";
+
+    }
+}
+
+/* LOGIN */
+
+document
+    .getElementById("loginForm")
+    .addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+        const loginButton = document.querySelector(".login-btn");
+        const message = document.getElementById("loginMessage");
+
+        function showMessage(text, isError) {
+            message.textContent = text;
+            message.style.display = "block";
+            message.style.color = isError ? "#ff657a" : "#55f2a3";
+            message.style.padding = "12px";
+            message.style.border = isError
+                ? "1px solid rgba(255,101,122,.3)"
+                : "1px solid rgba(85,242,163,.3)";
+            message.style.background = isError
+                ? "rgba(255,101,122,.06)"
+                : "rgba(85,242,163,.06)";
+        }
+
+        if (!email || !password) {
+            showMessage("Please complete all fields.", true);
+            return;
+        }
+
+        loginButton.disabled = true;
+        loginButton.textContent = "AUTHENTICATING...";
+        message.style.display = "none";
+
+        try {
+            const response = await fetch("/api/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    email: email,
+                    password: password
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                showMessage(data.message || "Login failed.", true);
+                return;
+            }
+
+            showMessage("Login successful. Redirecting...", false);
+
+            // Hanya izinkan tujuan internal yang sudah ditentukan.
+            const next = new URLSearchParams(window.location.search).get("next");
+
+            const allowedDestinations = [
+                "index.html",
+                "index.html#services"
+            ];
+
+            const destination = allowedDestinations.includes(next)
+                ? next
+                : "index.html";
+
+            window.location.href = destination;
+
+        } catch (error) {
+            console.error("Login failed:", error);
+            showMessage(
+                "Unable to connect to SecureTest server. Please try again.",
+                true
+            );
+        } finally {
+            loginButton.disabled = false;
+            loginButton.textContent = "AUTHENTICATE →";
+        }
+    });
+
+ 
+/* FORGOT PASSWORD */
+
+function forgotPassword(event) {
+
+    event.preventDefault();
+
+    alert(
+        "PASSWORD RECOVERY\n\n" +
+        "Recovery system akan kita buat pada tahap backend."
+    );
+
+}
+
+</script>
+
+</body>
+</html>

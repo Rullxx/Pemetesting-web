@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SecureTest // New Assessment</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #07090d;
+    color: #e8edf5;
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 700px;
+    margin: auto;
+    background: #0d1118;
+    border: 1px solid #202936;
+    border-radius: 14px;
+    padding: 30px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.4);
+}
+
+h1 {
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #7f8a9a;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 13px;
+    border-radius: 8px;
+    border: 1px solid #2a3442;
+    background: #111720;
+    color: #e8edf5;
+    outline: none;
+}
+
+textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #65758b;
+}
+
+.authorization {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin: 25px 0;
+    color: #b8c1ce;
+}
+
+.authorization input {
+    width: auto;
+    margin-top: 3px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #e8edf5;
+    color: #07090d;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: .9;
+}
+
+.back {
+    display: inline-block;
+    margin-bottom: 25px;
+    color: #9da9b8;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="dashboard.html" class="back">← Back to Dashboard</a>
+
+    <h1>NEW SECURITY ASSESSMENT</h1>
+    <p class="subtitle">
+        Create an authorized security testing request.
+    </p>
+
+    <form id="requestForm">
+
+        <div class="form-group">
+            <label for="projectName">Project Name</label>
+            <input
+                type="text"
+                id="projectName"
+                placeholder="Example: Company Website"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="serviceType">Service Type</label>
+            <select id="serviceType" required>
+                <option value="Web Security Assessment">
+                    Web Security Assessment
+                </option>
+                <option value="API Security Assessment">
+                    API Security Assessment
+                </option>
+                <option value="Mobile Security Assessment">
+                    Mobile Security Assessment
+                </option>
+                <option value="Configuration Review">
+                    Configuration Review
+                </option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="targetType">Target Type</label>
+            <select id="targetType" required>
+                <option value="Web Application">Web Application</option>
+                <option value="API">API</option>
+                <option value="Mobile Application">Mobile Application</option>
+                <option value="Server / Infrastructure">
+                    Server / Infrastructure
+                </option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="description">Description</label>
+            <textarea
+                id="description"
+                placeholder="Describe the project and authorized scope..."
+                required
+            ></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="schedule">Preferred Schedule</label>
+            <input
+                type="date"
+                id="schedule"
+                required
+            >
+        </div>
+
+        <label class="authorization">
+            <input
+                type="checkbox"
+                id="agreement"
+                required
+            >
+            <span>
+                I confirm that I have authorization to request
+                security testing for this target.
+            </span>
+        </label>
+
+        <button type="submit">
+            SUBMIT REQUEST →
+        </button>
+
+    </form>
+
+</div>
+
+<script>
+
+  const params = new URLSearchParams(window.location.search);
+const requestedService = params.get("service");
+const serviceTypeSelect = document.getElementById("serviceType");
+
+if (
+    requestedService &&
+    serviceTypeSelect &&
+    Array.from(serviceTypeSelect.options).some(
+        option => option.value === requestedService
+    )
+) {
+    serviceTypeSelect.value = requestedService;
+}
+  
+document
+.getElementById("requestForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const projectName =
+        document.getElementById("projectName").value.trim();
+
+    const serviceType =
+        document.getElementById("serviceType").value;
+
+    const targetType =
+        document.getElementById("targetType").value;
+
+    const description =
+        document.getElementById("description").value.trim();
+
+    const schedule =
+        document.getElementById("schedule").value;
+
+    const agreement =
+        document.getElementById("agreement").checked;
+
+    if (!agreement) {
+        alert(
+            "REQUEST FAILED\n\n" +
+            "Authorization confirmation is required."
+        );
+        return;
+    }
+
+    /*
+       User ID diambil otomatis oleh server
+       berdasarkan Flask login session.
+    */
+
+    try {
+
+        const response = await fetch("/api/requests", {
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+            project_name: projectName,
+            service_type: serviceType,
+            target_type: targetType,
+            description: description,
+            schedule: schedule
+         })
+        });
+
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+
+            alert(
+                "REQUEST SUBMITTED!\n\n" +
+                "Project: " + projectName + "\n" +
+                "Status: PENDING"
+            );
+
+            window.location.replace("dashboard.html");
+
+        } else {
+
+            alert(
+                "REQUEST FAILED\n\n" +
+                result.message
+            );
+        }
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert(
+            "CONNECTION FAILED\n\n" +
+            "Tidak dapat terhubung ke Flask."
+        );
+    }
+
+});
+
+</script>
+
+</body>
+</html>
+
